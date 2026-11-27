@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "sehitlersmpmod",
+  "version": "${version}",
+  "name": "SehitlerSMP Mod",
+  "description": "Sends the installed mod and resource pack list to the Sehitler SMP server.",
+  "authors": ["wAtChAnDsEE"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["net.watchandsee.sehitlersmpmod.client.SehitlerModClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.14.0",
+    "minecraft": "${minecraft_range}",
+    "java": ">=${java_requirement}",
+    "fabric-api": "*"
+  }
+}

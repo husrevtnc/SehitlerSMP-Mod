@@ -1,0 +1,51 @@
+plugins {
+    id 'fabric-loom' version '1.13.6'
+}
+
+version = project.mod_version
+group = project.maven_group
+
+base {
+    archivesName = "SehitlerSMPMod"
+}
+
+repositories {
+    mavenCentral()
+}
+
+sourceSets {
+    main {
+        java.srcDirs = ["../src/main/java"]
+        resources.srcDirs = ["../src/main/resources"]
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${minecraft_version}"
+    mappings loom.officialMojangMappings()
+    modImplementation "net.fabricmc:fabric-loader:${loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
+}
+
+processResources {
+    inputs.property "version", project.version
+    inputs.property "minecraft_range", project.minecraft_range
+    inputs.property "java_requirement", project.java_requirement
+
+    filesMatching("fabric.mod.json") {
+        expand "version": project.version,
+               "minecraft_range": project.minecraft_range,
+               "java_requirement": project.java_requirement
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    it.options.release = project.java_release as int
+    it.options.encoding = "UTF-8"
+}
+
+java {
+    sourceCompatibility = JavaVersion.toVersion(project.java_release)
+    targetCompatibility = JavaVersion.toVersion(project.java_release)
+    withSourcesJar()
+}

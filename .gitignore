@@ -1,0 +1,17 @@
+# Gradle / Loom output
+.gradle/
+build/
+build-legacy/.gradle/
+build-legacy/build/
+build-26/.gradle/
+build-26/build/
+bin/
+
+# Build logs are generated, not source
+dist/*.log
+
+# IDE / OS
+.idea/
+*.iml
+.vscode/
+.DS_Store
