@@ -8,12 +8,14 @@
   "license": "MIT",
   "environment": "client",
   "entrypoints": {
-    "client": ["net.watchandsee.sehitlersmpmod.client.SehitlerModClient"]
+    "client": ["net.watchandsee.sehitlersmpmod.client.ModBootstrap"]
   },
   "depends": {
     "fabricloader": ">=0.14.0",
     "minecraft": "${minecraft_range}",
-    "java": ">=${java_requirement}",
+    "java": ">=${java_requirement}"
+  },
+  "suggests": {
     "fabric-api": "*"
   }
 }

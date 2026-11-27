@@ -15,7 +15,7 @@ import java.nio.charset.StandardCharsets;
 /**
  * Client mod for Minecraft 26.1 - 26.2 (Identifier + serverboundPlay API).
  */
-public class SehitlerModClient implements ClientModInitializer {
+public class ModPayloadSender implements ClientModInitializer {
     private static boolean sent = false;
 
     public record ModsPayload(byte[] data) implements CustomPacketPayload {

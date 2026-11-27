@@ -8,7 +8,10 @@ running.
 
 Download the jar matching your Minecraft version from
 [GitHub Releases](https://github.com/husrevtnc/SehitlerSMP-Mod/releases).
-Put it in your `mods` folder together with Fabric API.
+Put it in your `mods` folder together with Fabric API. **Delete any older
+SehitlerSMP mod jar first** — two jars with the same mod id make Fabric refuse
+to start. Fabric API is optional for launching the game, but without it the mod
+cannot report the mod list to the server.
 
 ## Supported Minecraft versions
 
@@ -46,7 +49,7 @@ Every build log is written to `dist/build-<minecraft-version>.log`.
 ## Build layout
 
 `build-all.sh` reads `versions.tsv` and copies the right source variant into
-`src/main/java/.../SehitlerModClient.java` before each build. There are two
+`src/main/java/.../ModPayloadSender.java` before each build. There are two
 independent Gradle builds because the Loom plugin id and the Minecraft jar
 format changed:
 
@@ -60,8 +63,8 @@ format changed:
 For example, 1.21.11 (legacy build):
 
 ```bash
-cp src/variants/modern/SehitlerModClient.java \
-   src/main/java/net/watchandsee/sehitlersmpmod/client/SehitlerModClient.java
+cp src/variants/modern/ModPayloadSender.java \
+   src/main/java/net/watchandsee/sehitlersmpmod/client/ModPayloadSender.java
 
 ./gradlew -p build-legacy clean build \
   -Pminecraft_version=1.21.11 \
@@ -76,8 +79,8 @@ cp src/variants/modern/SehitlerModClient.java \
 And 26.2 (deobfuscated build):
 
 ```bash
-cp src/variants/modern26/SehitlerModClient.java \
-   src/main/java/net/watchandsee/sehitlersmpmod/client/SehitlerModClient.java
+cp src/variants/modern26/ModPayloadSender.java \
+   src/main/java/net/watchandsee/sehitlersmpmod/client/ModPayloadSender.java
 
 ./gradlew -p build-26 clean build \
   -Pminecraft_version=26.2 \

@@ -13,7 +13,7 @@ import java.nio.charset.StandardCharsets;
 /**
  * Client mod for Minecraft 1.20 - 1.20.4 (legacy plugin messaging API).
  */
-public class SehitlerModClient implements ClientModInitializer {
+public class ModPayloadSender implements ClientModInitializer {
     private static final ResourceLocation CHANNEL = new ResourceLocation("sehitlersmp", "mods");
     private static boolean sent = false;
 

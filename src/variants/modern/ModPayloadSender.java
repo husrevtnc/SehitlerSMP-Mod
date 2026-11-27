@@ -14,7 +14,7 @@ import java.nio.charset.StandardCharsets;
 /**
  * Client mod for Minecraft 1.20.5 - 1.21.11 (CustomPacketPayload API).
  */
-public class SehitlerModClient implements ClientModInitializer {
+public class ModPayloadSender implements ClientModInitializer {
     private static boolean sent = false;
 
     public record ModsPayload(byte[] data) implements CustomPacketPayload {

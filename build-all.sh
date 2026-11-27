@@ -40,8 +40,8 @@ while IFS=$'\t' read -r mc fapi loader jrel jreq variant range deob; do
     echo "Building SehitlerSMPMod for Minecraft $mc ($variant)"
     echo "============================================================"
 
-    cp "src/variants/$variant/SehitlerModClient.java" \
-       "src/main/java/net/watchandsee/sehitlersmpmod/client/SehitlerModClient.java"
+    cp "src/variants/$variant/ModPayloadSender.java" \
+       "src/main/java/net/watchandsee/sehitlersmpmod/client/ModPayloadSender.java"
 
     log="dist/build-$mc.log"
     if "$GRADLE_CMD" -p "$project" clean build --console=plain \
